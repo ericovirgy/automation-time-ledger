@@ -1,0 +1,157 @@
+{
+  "generated_at_utc": "2026-12-14T12:07:45Z",
+  "workbook": "templates/automation-time-ledger-template.xlsx",
+  "data_origin": "synthetic_demo",
+  "mode": "static_checks_plus_independent_python_reconciliation",
+  "formula_recalculation": "NOT TESTED",
+  "calculation_engines_available": [],
+  "overall_status": "VERIFIED_STATIC_RECALCULATION_NOT_TESTED",
+  "checks": [
+    {
+      "name": "required_sheets_present",
+      "passed": true,
+      "evidence": "sheets=['Dashboard', 'Intake', 'Ledger', 'Run_Log', 'Baselines', 'Weekly_Report', 'Methodology', 'Data_Dictionary']"
+    },
+    {
+      "name": "intake_headers_exact",
+      "passed": true,
+      "evidence": "header_count=7 expected_count=7"
+    },
+    {
+      "name": "ledger_headers_exact",
+      "passed": true,
+      "evidence": "header_count=20 expected_count=20"
+    },
+    {
+      "name": "run_log_headers_exact",
+      "passed": true,
+      "evidence": "header_count=7 expected_count=7"
+    },
+    {
+      "name": "baselines_headers_exact",
+      "passed": true,
+      "evidence": "header_count=9 expected_count=9"
+    },
+    {
+      "name": "weekly_report_headers_exact",
+      "passed": true,
+      "evidence": "header_count=22 expected_count=22"
+    },
+    {
+      "name": "formulas_use_supported_excel_sheets_functions",
+      "passed": true,
+      "evidence": "formula_count=25 unsupported=[]"
+    },
+    {
+      "name": "ledger_demo_savings_formulas_preserve_blanks_and_negatives",
+      "passed": true,
+      "evidence": "formulas_checked=8 example==IF(OR(A2=\"\",M2=\"\",N2=\"\"),\"\",M2-N2)"
+    },
+    {
+      "name": "unmeasured_timing_values_remain_blank_not_zero",
+      "passed": true,
+      "evidence": "blank_touch_rows=[6] blank_baseline_rows=[7]"
+    },
+    {
+      "name": "negative_savings_record_present_and_not_clamped",
+      "passed": true,
+      "evidence": "negative_records=1 aggregate_saved=21.00 formula_has_no_max_clamp=True"
+    },
+    {
+      "name": "dashboard_formulas_runtime_only_and_runtime_separate",
+      "passed": true,
+      "evidence": "mismatch={}"
+    },
+    {
+      "name": "dashboard_notes_warn_about_synthetic_exclusion_and_runtime",
+      "passed": true,
+      "evidence": "note_present=True"
+    },
+    {
+      "name": "dashboard_eligible_and_savings_require_both_timings",
+      "passed": true,
+      "evidence": "eligible_requires_M_and_N_nonnegative; savings_formula_no_runtime"
+    },
+    {
+      "name": "weekly_demo_raw_values_match_python_metrics",
+      "passed": true,
+      "evidence": "mismatch={}"
+    },
+    {
+      "name": "weekly_formulas_blank_preserving_and_reconciled",
+      "passed": true,
+      "evidence": "J2==IF(OR(F2=\"\",G2=\"\",G2=0),\"\",I2/G2) R2==IF(OR(P2=\"\",Q2=\"\"),\"\",P2-Q2) U2==IF(F2=\"\",\"\",IF(AND(F2=G2+H2+L2,S2+T2=G2+H2),\"OK\",\"CHECK\"))"
+    },
+    {
+      "name": "weekly_synthetic_example_is_clearly_labelled",
+      "passed": true,
+      "evidence": "E2=synthetic_demo notes_marked=True"
+    },
+    {
+      "name": "run_log_demo_event_marked_synthetic",
+      "passed": true,
+      "evidence": "A2=demo-duplicate-001 G2=synthetic_demo"
+    },
+    {
+      "name": "run_log_has_data_origin_validation",
+      "passed": true,
+      "evidence": "validations_present=True"
+    },
+    {
+      "name": "baselines_no_prefilled_values",
+      "passed": true,
+      "evidence": "rows_2_to_51_empty_in_baseline_id"
+    },
+    {
+      "name": "all_demo_ledger_rows_labeled_synthetic",
+      "passed": true,
+      "evidence": "rows=8 unique_origins=['synthetic_demo']"
+    },
+    {
+      "name": "demo_report_marks_synthetic_not_measured",
+      "passed": true,
+      "evidence": "report contains synthetic warning and 21.00 synthetic figure"
+    }
+  ],
+  "python_metrics": {
+    "window_start_utc": "2026-11-30T00:00:00Z",
+    "window_end_utc": "2026-12-07T00:00:00Z",
+    "total_requests": 9,
+    "processed_requests": 8,
+    "pending_requests": 0,
+    "successful_requests": 3,
+    "success_rate": 0.375,
+    "human_review_requests": 5,
+    "duplicate_requests": 1,
+    "failed_requests": 0,
+    "retry_count": 3,
+    "automation_runtime_seconds_total": 28.8,
+    "automation_runtime_records": 8,
+    "eligible_records": 6,
+    "excluded_records": 2,
+    "baseline_total_minutes": 61.0,
+    "human_touch_total_minutes": 40.0,
+    "human_minutes_saved": 21.0,
+    "is_reconciled": true
+  },
+  "workbook_raw_metrics": {
+    "F": 9,
+    "G": 8,
+    "H": 0,
+    "I": 3,
+    "K": 5,
+    "L": 1,
+    "M": 0,
+    "N": 3,
+    "O": 28.8,
+    "P": 61,
+    "Q": 40,
+    "S": 6,
+    "T": 2
+  },
+  "limitations": [
+    "No spreadsheet calculation engine is installed; formulas were checked statically, not recalculated.",
+    "The 21.00 minute value is synthetic demo data, not a measured benchmark or ROI claim.",
+    "Runtime-appended Ledger rows leave the convenience human_minutes_saved formula blank; Dashboard and Weekly_Report use raw baseline/touch columns."
+  ]
+}

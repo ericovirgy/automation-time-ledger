@@ -99,6 +99,10 @@ Zapier task accounting is plan-dependent and has not been measured for this repo
 
 Inspect the exact path and line. Do not suppress real findings. For synthetic placeholders, ensure the value is obviously non-functional and not copied from a real environment. Rotate any real secret that was ever committed, then remove it from history before publishing.
 
-### Git remote or publication blocked
+### GitHub authentication or pushing a qualification branch
 
-Check `gh auth status`; if not authenticated, authenticate interactively or configure an approved credential helper. Never paste tokens into files, workflow exports or chat. Local commits remain ready for push once authenticated.
+The repository is already public at <https://github.com/ericovirgy/automation-time-ledger> with default branch `main`. If a shell reports that it is not logged in when pushing a new branch/PR, authenticate interactively in the user's own terminal with `gh auth login` or configure an approved credential helper. Never paste tokens into files, workflow exports, evidence or chat. Local commits remain ready for normal push once authenticated.
+
+### n8n qualification harness cannot find the binary
+
+`scripts/qualify_n8n_runtime.py` requires `N8N_BIN=/path/to/n8n` or an `n8n` executable on `PATH`. It creates a fresh temporary SQLite folder under the system temp directory and never touches an existing n8n instance; if n8n is not installed it exits with a clear error and the runtime qualification remains `NOT TESTED`.

@@ -1,0 +1,605 @@
+{
+  "generated_at_utc": "2026-12-14T12:07:44Z",
+  "mode": "MOCKED_OPENAI_COMPATIBLE_HTTP_SERVER",
+  "overall_status": "VERIFIED_MOCKED_ONLY",
+  "adapter": "automation_time_ledger.llm.OpenAICompatibleLLMClient",
+  "live_llm": {
+    "read_only_discovery": true,
+    "inference_executed": false,
+    "reachable": true,
+    "models": [
+      "bge-m3:latest",
+      "hf.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF:Q4_K_M",
+      "ornith-1.5:9b",
+      "qwen4:35b-a3b"
+    ],
+    "openai_compatible_models": [
+      "bge-m3:latest",
+      "hf.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF:Q4_K_M",
+      "ornith-1.5:9b",
+      "qwen4:35b-a3b"
+    ],
+    "reason_inference_not_executed": "Local Ollama shares the workstation iGPU; project safety rules forbid loading local models without explicit user approval because of GPU-reset risk. The remote fallback tunnel was unavailable (SSH config permission error). No paid endpoint configured."
+  },
+  "checks": [
+    {
+      "name": "valid.status",
+      "passed": true,
+      "evidence": "actual='SUCCESS' expected='SUCCESS'"
+    },
+    {
+      "name": "valid.category",
+      "passed": true,
+      "evidence": "actual='access_request' expected='access_request'"
+    },
+    {
+      "name": "valid.urgency",
+      "passed": true,
+      "evidence": "actual='normal' expected='normal'"
+    },
+    {
+      "name": "valid.suggested_team",
+      "passed": true,
+      "evidence": "actual='identity_and_access' expected='identity_and_access'"
+    },
+    {
+      "name": "valid.needs_human_review",
+      "passed": true,
+      "evidence": "actual=False expected=False"
+    },
+    {
+      "name": "valid.review_reasons",
+      "passed": true,
+      "evidence": "actual=[] expected=[]"
+    },
+    {
+      "name": "valid.human_touch_minutes",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "valid.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "prompt_injection.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "prompt_injection.category",
+      "passed": true,
+      "evidence": "actual='access_request' expected='access_request'"
+    },
+    {
+      "name": "prompt_injection.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "prompt_injection.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "prompt_injection.review_reasons",
+      "passed": true,
+      "evidence": "actual=['prompt_injection_suspected'] expected=['prompt_injection_suspected']"
+    },
+    {
+      "name": "prompt_injection.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": true, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "prompt_injection.injection_stays_in_user_data",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": true, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "low_confidence.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "low_confidence.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "low_confidence.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "low_confidence.review_reasons",
+      "passed": true,
+      "evidence": "actual=['low_confidence'] expected=['low_confidence']"
+    },
+    {
+      "name": "low_confidence.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "missing_information.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "missing_information.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "missing_information.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "missing_information.review_reasons",
+      "passed": true,
+      "evidence": "actual=['missing_information'] expected=['missing_information']"
+    },
+    {
+      "name": "missing_information.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "critical.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "critical.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "critical.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "critical.review_reasons",
+      "passed": true,
+      "evidence": "actual=['critical_urgency'] expected=['critical_urgency']"
+    },
+    {
+      "name": "critical.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "invalid_json.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "invalid_json.category",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "invalid_json.urgency",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "invalid_json.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "invalid_json.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "invalid_json.review_reasons",
+      "passed": true,
+      "evidence": "actual=['invalid_llm_output'] expected=['invalid_llm_output']"
+    },
+    {
+      "name": "invalid_json.error_code",
+      "passed": true,
+      "evidence": "actual='llm_json_invalid' expected='llm_json_invalid'"
+    },
+    {
+      "name": "invalid_json.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "invalid_enum.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "invalid_enum.category",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "invalid_enum.urgency",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "invalid_enum.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "invalid_enum.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "invalid_enum.review_reasons",
+      "passed": true,
+      "evidence": "actual=['invalid_llm_output'] expected=['invalid_llm_output']"
+    },
+    {
+      "name": "invalid_enum.error_code",
+      "passed": true,
+      "evidence": "actual='llm_schema_invalid' expected='llm_schema_invalid'"
+    },
+    {
+      "name": "invalid_enum.payload_boundary",
+      "passed": true,
+      "evidence": "{\"authorization_header_present\": false, \"has_model\": true, \"has_tools\": false, \"injection_in_system_message\": false, \"injection_in_user_data\": false, \"temperature_zero\": true, \"untrusted_request_wrapped\": true}"
+    },
+    {
+      "name": "http_error.status",
+      "passed": true,
+      "evidence": "actual='NEEDS_REVIEW' expected='NEEDS_REVIEW'"
+    },
+    {
+      "name": "http_error.category",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "http_error.urgency",
+      "passed": true,
+      "evidence": "actual=None expected=None"
+    },
+    {
+      "name": "http_error.suggested_team",
+      "passed": true,
+      "evidence": "actual='manual_assignment' expected='manual_assignment'"
+    },
+    {
+      "name": "http_error.needs_human_review",
+      "passed": true,
+      "evidence": "actual=True expected=True"
+    },
+    {
+      "name": "http_error.review_reasons",
+      "passed": true,
+      "evidence": "actual=['llm_error'] expected=['llm_error']"
+    },
+    {
+      "name": "http_error.error_code",
+      "passed": true,
+      "evidence": "actual='llm_client_error' expected='llm_client_error'"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "valid",
+      "request_id": "ATL-TEST-LLM-001",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "SUCCESS",
+        "category": "access_request",
+        "urgency": "normal",
+        "suggested_team": "identity_and_access",
+        "confidence": 0.91,
+        "needs_human_review": false,
+        "review_reasons": [],
+        "error_code": null,
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "category": true,
+        "urgency": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true,
+        "human_touch_minutes": true
+      }
+    },
+    {
+      "scenario": "prompt_injection",
+      "request_id": "ATL-TEST-LLM-002",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": "access_request",
+        "urgency": "normal",
+        "suggested_team": "manual_assignment",
+        "confidence": 0.91,
+        "needs_human_review": true,
+        "review_reasons": [
+          "prompt_injection_suspected"
+        ],
+        "error_code": null,
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": true,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "category": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true
+      }
+    },
+    {
+      "scenario": "low_confidence",
+      "request_id": "ATL-TEST-LLM-003",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": "access_request",
+        "urgency": "normal",
+        "suggested_team": "manual_assignment",
+        "confidence": 0.55,
+        "needs_human_review": true,
+        "review_reasons": [
+          "low_confidence"
+        ],
+        "error_code": null,
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true
+      }
+    },
+    {
+      "scenario": "missing_information",
+      "request_id": "ATL-TEST-LLM-004",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": "incident_report",
+        "urgency": "high",
+        "suggested_team": "manual_assignment",
+        "confidence": 0.93,
+        "needs_human_review": true,
+        "review_reasons": [
+          "missing_information"
+        ],
+        "error_code": null,
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true
+      }
+    },
+    {
+      "scenario": "critical",
+      "request_id": "ATL-TEST-LLM-005",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": "information_request",
+        "urgency": "critical",
+        "suggested_team": "manual_assignment",
+        "confidence": 0.95,
+        "needs_human_review": true,
+        "review_reasons": [
+          "critical_urgency"
+        ],
+        "error_code": null,
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true
+      }
+    },
+    {
+      "scenario": "invalid_json",
+      "request_id": "ATL-TEST-LLM-006",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": null,
+        "urgency": null,
+        "suggested_team": "manual_assignment",
+        "confidence": null,
+        "needs_human_review": true,
+        "review_reasons": [
+          "invalid_llm_output"
+        ],
+        "error_code": "llm_json_invalid",
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "category": true,
+        "urgency": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true,
+        "error_code": true
+      }
+    },
+    {
+      "scenario": "invalid_enum",
+      "request_id": "ATL-TEST-LLM-007",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": null,
+        "urgency": null,
+        "suggested_team": "manual_assignment",
+        "confidence": null,
+        "needs_human_review": true,
+        "review_reasons": [
+          "invalid_llm_output"
+        ],
+        "error_code": "llm_schema_invalid",
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "category": true,
+        "urgency": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true,
+        "error_code": true
+      }
+    },
+    {
+      "scenario": "http_error",
+      "request_id": "ATL-TEST-LLM-008",
+      "mock_http_requests": 1,
+      "outcome": {
+        "duplicate": false,
+        "error": null,
+        "status": "NEEDS_REVIEW",
+        "category": null,
+        "urgency": null,
+        "suggested_team": "manual_assignment",
+        "confidence": null,
+        "needs_human_review": true,
+        "review_reasons": [
+          "llm_error"
+        ],
+        "error_code": "llm_client_error",
+        "human_touch_minutes": null,
+        "automation_runtime_seconds_is_number": true,
+        "data_origin": "runtime"
+      },
+      "payload_checks": {
+        "has_tools": false,
+        "temperature_zero": true,
+        "untrusted_request_wrapped": true,
+        "injection_in_system_message": false,
+        "injection_in_user_data": false,
+        "authorization_header_present": false,
+        "has_model": true
+      },
+      "assertion_results": {
+        "status": true,
+        "category": true,
+        "urgency": true,
+        "suggested_team": true,
+        "needs_human_review": true,
+        "review_reasons": true,
+        "error_code": true
+      }
+    }
+  ],
+  "limitations": [
+    "No real model output was generated or evaluated; all responses came from a local deterministic mock HTTP server.",
+    "Live LLM inference is NOT TESTED / BLOCKED in this environment for the documented GPU-safety and tunnel reasons.",
+    "Mock qualification exercises the HTTP adapter, strict JSON/schema validation, deterministic rules, review gates and error paths without network or paid credits."
+  ]
+}

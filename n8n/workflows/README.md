@@ -2,18 +2,23 @@
 
 Sanitised workflow definitions for Automation Time Ledger.
 
-> **Status: PARTIAL — import verified in n8n 2.50.11; live execution NOT TESTED.**
+> **Status: PARTIAL — import and isolated mocked-IO runtime verified in n8n 2.50.11; live external execution NOT TESTED.**
 > The two JSON files are exported-format workflow definitions whose node types,
 > type versions and parameters were checked against official n8n documentation
 > and the official `n8n-nodes-base` npm package metadata on 2026-12-14.
 > On 2026-12-14 both files imported successfully into a local temporary n8n
 > 2.50.11 instance (`Importing 1 workflows... Successfully imported 1 workflow.`
 > for each file, then listed by `list:workflow`). A round-trip
-> `export:workflow --all` returned both workflows with `active: false`. The
-> import used a temporary SQLite data directory outside the repository. No
-> Google Sheets credentials, LLM endpoint, notifications or end-to-end
-> execution were available, so live execution remains NOT TESTED. Re-run the
-> synthetic procedure below before claiming end-to-end operation.
+> `export:workflow --all` returned both workflows with `active: false`.
+> `scripts/qualify_n8n_runtime.py` then executed production-derived test copies
+> in that isolated temporary SQLite instance with Google Sheets/LLM external I/O
+> replaced by local mocks (`MOCKED_EXTERNAL_IO`): 10 intake scenarios plus the
+> weekly digest passed all assertions (local temporary execution IDs 1-11).
+> No Google Sheets credentials, approved LLM endpoint or notification recipient
+> were available, so live external execution remains `BLOCKED`/`NOT TESTED`.
+> Re-run the synthetic procedure below in a configured test instance before
+> claiming live end-to-end operation. See `docs/live-qualification.md` and
+> `docs/evidence/n8n-runtime-qualification-2026-12-14.json`.
 
 ## Files
 
@@ -316,8 +321,17 @@ to run once credentials and a test endpoint are bound.
   on JSON structure, node fields, connections, secret/URL/email hygiene,
   required tabs and mappings, retry settings, disabled notification and
   contract constants.
+- **Isolated n8n runtime with mocked external I/O (2026-12-14):**
+  `python3 scripts/qualify_n8n_runtime.py` passed 10 intake scenarios (valid,
+  duplicate, invalid input, prompt injection, low confidence, missing info,
+  critical urgency, invalid JSON, invalid enum, HTTP 500/error) plus the weekly
+  digest (34/34 checks). The real Code/IF/HTTP Request nodes ran in n8n 2.50.11;
+  Google Sheets and LLM endpoints were local mocks. HTTP 500 produced 3 real
+  mock attempts and the error branch recorded `retry_count=2`. Evidence:
+  `docs/evidence/n8n-runtime-qualification-2026-12-14.json`.
 
-The import test does **not** replace a live Google Sheets/LLM execution test.
+The import and mocked-IO runtime tests do **not** replace a live Google
+Sheets/LLM execution test. Live external I/O remains `BLOCKED`/`NOT TESTED`.
 
 ## Known limitations and operational notes
 
@@ -358,7 +372,9 @@ The import test does **not** replace a live Google Sheets/LLM execution test.
   tab by these workflows. Outcomes are in Ledger and Run_Log.
 - **Notifications are off.** No external email is sent by default. Enabling
   the optional node requires explicit configuration and credentials.
-- **Not live-execution-tested.** Import succeeded in n8n 2.50.11 (see above),
-  but no Google Sheets credentials, LLM endpoint or notification account were
-  bound. Run the synthetic test procedure in a configured test instance and
-  record results before claiming end-to-end operation.
+- **Not live-external-I/O-tested.** Import and isolated mocked-IO runtime
+  execution succeeded in n8n 2.50.11 (see above), including real retry/error
+  branch behaviour, but no Google Sheets credentials, approved LLM endpoint or
+  notification account were bound. Run the synthetic test procedure in a
+  configured test instance and record results before claiming live end-to-end
+  operation.

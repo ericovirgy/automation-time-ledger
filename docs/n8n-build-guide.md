@@ -9,8 +9,9 @@ Detailed node references, exact field mappings, verified node `typeVersion` valu
 
 ## Verification status
 
-- **Import: VERIFIED on 2026-12-14** with n8n 2.50.11 in a temporary local instance (SQLite data folder outside the repository). Both files imported with `Successfully imported 1 workflow.` and were listed by `n8n list:workflow`.
-- **Live execution: NOT TESTED.** No Google Sheets credentials, LLM endpoint, notification recipient or real test spreadsheet were bound. Running the acceptance procedure below is still required before claiming end-to-end operation.
+- **Import: VERIFIED on 2026-12-14** with n8n 2.50.11 in a temporary local instance (SQLite data folder outside the repository). Both files imported with `Successfully imported 1 workflow.`, were listed by `n8n list:workflow`, and passed round-trip export with nodes/connections preserved; both remained `active: false`.
+- **Runtime with mocked external I/O: VERIFIED (`MOCKED_EXTERNAL_IO`) on 2026-12-14.** `scripts/qualify_n8n_runtime.py` executed production-derived copies in the isolated n8n instance while replacing Google Sheets trigger/read/append and the LLM endpoint with local mocks. All 10 intake scenarios passed (valid, duplicate, invalid input, prompt injection, low confidence, missing information, critical urgency, invalid JSON, invalid enum, HTTP error) plus the weekly digest (34/34 checks). HTTP 500 exercised 3 real attempts and recorded `retry_count=2`. Execution IDs 1-11 are temporary SQLite IDs; evidence is in `docs/evidence/n8n-runtime-qualification-2026-12-14.json`.
+- **Live external execution: BLOCKED / NOT TESTED.** No Google Sheets credentials/test spreadsheet, approved LLM endpoint, or notification recipient was bound. Running the acceptance procedure below in a configured test instance is still required before claiming live end-to-end operation. The optional email node remained disabled and no email was sent.
 
 ## Import and configuration
 
@@ -50,7 +51,7 @@ Record execution IDs, dates, results and screenshots in your private evidence. D
 ## Reliability and limitations
 
 - **Idempotency:** duplicate lookup is check-then-write; two concurrent executions for the same new `request_id` can both write. Google Sheets is not transactional. Use a transactional store with a unique constraint or an external lock in production.
-- **Retries:** bounded (`maxTries: 3` = 2 retries) and coarse: all HTTP failures are retried, invalid JSON/schema is not retried, individual retry attempts are not emitted as separate `Run_Log` events, and a run that succeeds after an internal retry still records `retry_count = 0`; only the exhausted branch records `retry_count = 2`. Exact retry/failure accounting needs additional execution-level instrumentation.
+- **Retries:** bounded (`maxTries: 3` = 2 retries) and coarse: all HTTP failures are retried, invalid JSON/schema is not retried, individual retry attempts are not emitted as separate `Run_Log` events, and a run that succeeds after an internal retry still records `retry_count = 0`; only the exhausted branch records `retry_count = 2`. The isolated mocked-IO harness observed 3 real HTTP attempts on HTTP 500 and `retry_count=2` on the error branch. Exact retry/failure accounting needs additional execution-level instrumentation.
 - **Data origin:** `Run_Log` includes `data_origin`; the weekly aggregator filters Ledger rows and Run_Log events to the report origin and rejects malformed timestamps, unknown statuses or out-of-range timing values on matching-origin rows.
 - **Runtime is partial:** the timer runs from the validation Code node to the parse/error Code node before the Ledger append; it excludes trigger polling/wait and spreadsheet write time. It is never subtracted from human savings.
 - **Single-row assumption:** the current graph expects one `Intake` row per trigger execution; add batching/looping before bulk insertion.

@@ -2,17 +2,18 @@
 
 This comparison uses the same business process, contract, synthetic request set and measurement rules in both platforms. It separates what was locally verified from what requires a live account. No setup times, latency, prices, task allowances or benchmarks are invented; unmeasured items are marked `NOT MEASURED`.
 
-Official sources were consulted on **2026-12-14** (see the source list at the end of this page and the detailed notes in `n8n/workflows/README.md` and `zapier/BUILD-GUIDE.md`). Plan features and prices change; verify them in the active account before building.
+Official sources were consulted on **2026-12-14** (see the source list at the end of this page and the detailed notes in `n8n/workflows/README.md` and `zapier/BUILD-GUIDE.md`). Plan features and prices change; verify them in the active account before building. Runtime qualification details and evidence are in `docs/live-qualification.md`.
 
 ## Status of each implementation
 
 | Item | n8n | Zapier |
 |---|---|---|
 | Implementation artefacts | `request-intake.json`, `weekly-digest.json`, README/build guide | Code by Zapier snippets, synthetic payloads, local Node tests, build guide |
-| Local tests | Python static workflow tests; extracted Code-node JS executed in Node | 49 local Node tests running the actual snippets |
-| Import / build in platform | **VERIFIED import** in n8n 2.50.11 temporary instance on 2026-12-14 | **NOT TESTED** — no authorised Zapier account |
-| Live execution with Google Sheets/LLM | **NOT TESTED** — no credentials/endpoint bound | **NOT TESTED** — no account/connections |
-| Published/active automations | None; exports are `active: false` | None; no Zap claimed active or published |
+| Local tests | Python static workflow tests; extracted Code-node JS executed in Node; isolated runtime harness 10 intake + weekly PASS with mocked external I/O | 49 local Node tests running the actual snippets |
+| Import / build in platform | **VERIFIED import + round-trip export** in n8n 2.50.11 temporary instance on 2026-12-14 | **NOT TESTED** — no authorised Zapier account |
+| Controlled runtime | **VERIFIED (`MOCKED_EXTERNAL_IO`)** in isolated n8n 2.50.11 on 2026-12-14; external Google Sheets/LLM mocked | **NOT TESTED** — no account/connections |
+| Live external execution with Google Sheets/LLM | **BLOCKED / NOT TESTED** — OAuth/test spreadsheet and approved live LLM endpoint unavailable | **BLOCKED / NOT TESTED** — no authorised account |
+| Published/active automations | Production exports are `active: false`; only temporary isolated harness copies executed | None; no Zap claimed active or published |
 | Task/credit consumption | Platform execution not measured; self-hosted execution has no Zapier task model | **NOT MEASURED** — no account run; official counting rules documented |
 | Observed latency | **NOT MEASURED** | **NOT MEASURED** |
 | Setup time | **NOT MEASURED** | **NOT MEASURED** |
@@ -27,11 +28,11 @@ Official sources were consulted on **2026-12-14** (see the source list at the en
 | Maintenance | You own upgrades, backups, node version compatibility and hosting. Workflow JSON is reviewable in Git. | Vendor manages infrastructure; Zap changes/export/import and plan changes affect portability. Code snippets are stored as repository files for review. |
 | Execution model / consumption | Self-hosted execution count is not Zapier task-based; infrastructure/resources determine capacity. An n8n Cloud plan would have its own limits (not evaluated). | Only successful actions consume tasks (per official docs); Code, AI tiers and search/update steps have product-specific rules. Actual test consumption is NOT MEASURED. |
 | Latency | **NOT MEASURED**; includes trigger polling/queue, HTTP LLM call, retries and Sheets writes. Workflow timer is partial and excludes trigger/write. | **NOT MEASURED**; schedule triggers are not guaranteed at the exact minute and use the account timezone per official docs. |
-| Error handling | Explicit error output from HTTP Request, bounded retries (`maxTries: 3`), review/failure branches, Run_Log events. Internal retries that later succeed are not counted in `retry_count`; only the exhausted branch records `retry_count = 2`. | Filters/Paths and Code steps can route failures; LLM action errors appear in Zap history. Error-handling/autoreplay availability depends on plan and must be configured. No automatic retries configured in the public guide. |
+| Error handling | Explicit error output from HTTP Request, bounded retries (`maxTries: 3`), review/failure branches, Run_Log events. Isolated n8n runtime with mocked external I/O exercised error paths: HTTP 500 produced 3 real attempts and `retry_count=2`; internal retries that later succeed are not counted. Live external error paths not exercised. | Filters/Paths and Code steps can route failures; LLM action errors appear in Zap history. Error-handling/autoreplay availability depends on plan and must be configured. No automatic retries configured in the public guide. Live Zapier blocked/not tested. |
 | Hosting / data location | Self-hosted option gives control over host and database; requires operational care. | Vendor-hosted SaaS. |
 | AI integration | Provider-neutral HTTP Request to any tested OpenAI-compatible endpoint; no tools/functions exposed. | AI by Zapier (providers/tiers depend on plan; Free cannot publish an AI step) or Webhooks by Zapier to an OpenAI-compatible endpoint. Keys must stay out of Git/screenshots. |
 | Google Sheets | Native Google Sheets Trigger and Google Sheets nodes with RAW/ignore-extra mapping. | Native Google Sheets trigger, Lookup and Get Many/Create Row actions; permissions and row caps documented by Zapier. |
-| Reproducibility | Workflow JSON imports into compatible n8n (import verified); exact node typeVersions and limitations documented. | Snippets and payload tests run locally; full Zap export is plan/account-dependent and not assumed. |
+| Reproducibility | Workflow JSON imports into compatible n8n (import verified); isolated mocked-IO runtime harness reproducible with `scripts/qualify_n8n_runtime.py`; exact node typeVersions and limitations documented. | Snippets and payload tests run locally; full Zap export is plan/account-dependent and not assumed. |
 | Notifications | Optional email node shipped disabled/no credentials. | Initial guide deliberately omits email; notifications off by default. |
 | Idempotency/concurrency | Check-then-write against Ledger; non-transactional race documented. | Same check-then-write race between Lookup and Create Row; documented. |
 | Measurement parity | Same enums, rules, Ledger mapping, UTC ISO week window, `data_origin` filtering and reconciliation identities. | Same contract replicated in JS; parity covered by Node tests and shared payload expectations. Python preserves timestamps to microseconds while JS Date normalization is millisecond precision; timestamp separator/uppercase-Z rules match. |
