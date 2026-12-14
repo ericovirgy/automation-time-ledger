@@ -49,6 +49,12 @@ jobs:
 
   secret-scan:
     runs-on: ubuntu-latest
+    # gitleaks-action builds baseRef^..headRef for push events. On the first
+    # push of a branch whose first new commit is the repository root, baseRef^
+    # is invalid and the action exits 1 without a leak. Skip that one edge;
+    # subsequent pushes and manual runs execute the scan. Local history is
+    # also scanned with `gitleaks detect --source . --redact`.
+    if: github.event_name != 'push' || github.event.before != '0000000000000000000000000000000000000000'
     steps:
       - uses: actions/checkout@v7
         with:
