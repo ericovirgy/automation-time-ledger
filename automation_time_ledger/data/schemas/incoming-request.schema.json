@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/automation-time-ledger/incoming-request.schema.json",
+  "title": "Incoming Operations Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "received_at", "source", "subject", "message"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$"
+    },
+    "received_at": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["form", "email", "manual_test"] },
+    "subject": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "message": { "type": "string", "minLength": 1, "maxLength": 5000 },
+    "baseline_manual_minutes": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 240
+    }
+  }
+}

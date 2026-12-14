@@ -4,16 +4,118 @@
   "title": "Processed Operations Request",
   "type": "object",
   "additionalProperties": false,
-  "required": ["request_id", "category", "urgency", "summary", "suggested_team", "missing_fields", "confidence", "needs_human_review", "review_reason"],
+  "required": [
+    "request_id",
+    "processed_at_utc",
+    "status",
+    "category",
+    "urgency",
+    "summary",
+    "suggested_team",
+    "missing_fields",
+    "confidence",
+    "needs_human_review",
+    "review_reasons",
+    "baseline_manual_minutes",
+    "human_touch_minutes",
+    "automation_runtime_seconds",
+    "retry_count",
+    "data_origin"
+  ],
   "properties": {
     "request_id": { "type": "string", "minLength": 1 },
-    "category": { "type": "string", "enum": ["billing", "account_access", "document_request", "complaint", "technical_issue", "other"] },
-    "urgency": { "type": "string", "enum": ["low", "normal", "high", "critical"] },
-    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
-    "suggested_team": { "type": "string", "enum": ["operations", "customer_support", "billing", "technical_support", "manual_assignment"] },
-    "missing_fields": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "processed_at_utc": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["SUCCESS", "NEEDS_REVIEW", "FAILED", "RETRYING"]
+    },
+    "category": {
+      "type": ["string", "null"],
+      "enum": [
+        "access_request",
+        "software_request",
+        "incident_report",
+        "information_request",
+        "other",
+        null
+      ]
+    },
+    "urgency": {
+      "type": ["string", "null"],
+      "enum": ["low", "normal", "high", "critical", null]
+    },
+    "summary": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "suggested_team": {
+      "type": "string",
+      "enum": [
+        "identity_and_access",
+        "it_service_desk",
+        "incident_response",
+        "customer_support",
+        "operations",
+        "manual_assignment"
+      ]
+    },
+    "missing_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "account_identifier",
+          "application_or_software",
+          "device_or_environment",
+          "affected_service",
+          "incident_time",
+          "request_details",
+          "contact_method"
+        ]
+      }
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
     "needs_human_review": { "type": "boolean" },
-    "review_reason": { "type": ["string", "null"], "maxLength": 500 }
+    "review_reasons": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "invalid_llm_output",
+          "llm_error",
+          "low_confidence",
+          "missing_information",
+          "prompt_injection_suspected",
+          "critical_urgency",
+          "ambiguous_category"
+        ]
+      }
+    },
+    "prompt_injection_suspected": { "type": "boolean" },
+    "baseline_manual_minutes": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 240
+    },
+    "human_touch_minutes": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "automation_runtime_seconds": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "retry_count": { "type": "integer", "minimum": 0 },
+    "workflow_run_id": { "type": ["string", "null"] },
+    "error_code": { "type": ["string", "null"] },
+    "data_origin": { "type": "string", "enum": ["runtime", "synthetic_demo"] }
   }
 }

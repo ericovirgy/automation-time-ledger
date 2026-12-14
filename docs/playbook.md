@@ -1,30 +1,50 @@
-# Playbook: automate and measure an operations inbox
+# Playbook: automate and measure an operations intake
 
-**Purpose:** process repeated incoming requests consistently and measure human effort saved.
+**Purpose:** process repeated incoming requests consistently while measuring the human effort that remains.
 
-## Before the automation
+## 1. Before automation
 
-1. Define the manual task precisely: read, classify, identify missing information, route and record.
-2. Build a synthetic sample set.
-3. Time manual processing of each case and record the observed baseline.
-4. Agree categories, urgency values, required fields and escalation rules.
+1. Write down the manual task precisely: open the request, read it, choose a category and urgency, identify missing information, pick the responsible team and record the result.
+2. Agree the closed enums (categories, urgency, teams, missing-field tokens) and review policy. Keep confidence as a review signal, not a probability claim.
+3. Prepare a synthetic test set. Never use real customer messages in public demos.
+4. Time yourself or a colleague on each case with a stopwatch using the exact task definition. Record the observed minutes in `Baselines`; do not estimate afterwards.
+5. Decide where duplicates and errors will be logged (`Run_Log`) and confirm the test spreadsheet is separate from any production data.
 
-## Daily operation
+## 2. Daily operation
 
-1. Review new rows in `Intake`.
-2. Confirm workflow executions completed and each `request_id` has one ledger result.
-3. Review all records marked `NEEDS_REVIEW` or `FAILED`.
-4. Enter actual human review time and outcome in the `Ledger` tab.
-5. Investigate duplicates, schema failures and repeated retries.
+1. Add or receive synthetic requests in `Intake`. Keep `request_id` unique and timestamps in ISO 8601 with timezone.
+2. Confirm each new request produced one final `Ledger` row (or one `Run_Log` duplicate event).
+3. Review every row marked `NEEDS_REVIEW` or `FAILED`:
+   - malformed/low-confidence LLM output;
+   - missing information;
+   - critical urgency or `other` category;
+   - suspected prompt injection.
+4. Record actual review/correction time in `human_touch_minutes`. Leave it blank if it was not timed. Enter `0` only when verified that no human touch was needed.
+5. Investigate duplicate rows, schema failures, repeated retries and unexpected team assignments. Never edit classification output to hide an error; correct the root cause and document the change.
 
-## Weekly operation
+## 3. Weekly operation
 
-1. Check that the digest date window is correct.
-2. Reconcile digest totals with the ledger.
-3. Review success rate, human review rate, human minutes saved and machine runtime separately.
-4. Record changes to workflow logic, prompts, models or platform plans.
-5. Do not publish performance claims until the test sample and method are documented.
+1. Run the weekly digest for the previous ISO week in UTC (Monday 00:00:00Z inclusive to next Monday 00:00:00Z exclusive).
+2. Check `reconciliation_status = OK`. If it is `CHECK`, reconcile `total_requests` with `processed + pending + duplicates` and `eligible + excluded` with ledger window rows before publishing anything.
+3. Review success rate, human review count, duplicates, failures/retries and machine runtime separately from human minutes saved.
+4. Treat negative `human_minutes_saved` as valid evidence of extra human work.
+5. Record changes to workflow logic, prompts, thresholds, models or platform plans. Publish figures only with dated trials, sample size, exclusions and the measurement method.
 
-## Escalation
+## 4. Escalation
 
-Pause the automation and route cases to manual processing if outputs become malformed, duplicate rows appear, credentials fail, or the LLM produces unsafe or inconsistent classifications.
+Pause the automation and route cases to manual processing when outputs become malformed, duplicate ledger rows appear, credentials fail, prompt-injection attempts increase, or classifications become unsafe or inconsistent. Rotate any exposed secret immediately.
+
+## 5. Roles and hand-off
+
+- **Intake owner:** supplies synthetic or approved requests and keeps IDs unique.
+- **Reviewer:** handles `NEEDS_REVIEW`/`FAILED` rows and records timed human touch.
+- **Automation maintainer:** owns workflow versions, credential bindings, retries and schema/mapping changes.
+- **Report owner:** verifies reconciliation and `data_origin` before sharing a weekly report; never presents synthetic demo data as measured ROI.
+
+## 6. Definition of done for a test run
+
+- All requests have exactly one final ledger row or one duplicate/error event.
+- All review and error paths were exercised with synthetic data.
+- Baseline and touch times came from timed trials; eligible/excluded counts are reported.
+- Weekly totals reconcile independently (Python and spreadsheet/platform).
+- No secrets, real personal data, private URLs or unverified ROI claims are in the repository or report.

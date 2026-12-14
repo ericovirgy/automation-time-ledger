@@ -1,0 +1,47 @@
+[
+  {
+    "event_id": "evt-weekly-dup-1",
+    "occurred_at_utc": "2026-12-08T08:00:00Z",
+    "request_id": "req-weekly-001",
+    "platform": "n8n",
+    "event_type": "duplicate",
+    "detail": "duplicate_request_id",
+    "data_origin": "runtime"
+  },
+  {
+    "event_id": "evt-weekly-dup-outside-end",
+    "occurred_at_utc": "2026-12-14T00:00:00Z",
+    "request_id": "req-weekly-002",
+    "platform": "n8n",
+    "event_type": "duplicate",
+    "detail": "duplicate_request_id",
+    "data_origin": "runtime"
+  },
+  {
+    "event_id": "evt-weekly-dup-outside-start",
+    "occurred_at_utc": "2026-12-06T23:59:59Z",
+    "request_id": "req-weekly-003",
+    "platform": "n8n",
+    "event_type": "duplicate",
+    "detail": "duplicate_request_id",
+    "data_origin": "runtime"
+  },
+  {
+    "event_id": "evt-weekly-validation-1",
+    "occurred_at_utc": "2026-12-09T08:00:00Z",
+    "request_id": "req-weekly-004",
+    "platform": "n8n",
+    "event_type": "validation_error",
+    "detail": "invalid_baseline",
+    "data_origin": "runtime"
+  },
+  {
+    "event_id": "evt-weekly-llm-1",
+    "occurred_at_utc": "2026-12-09T12:00:00Z",
+    "request_id": "req-weekly-003",
+    "platform": "n8n",
+    "event_type": "llm_error",
+    "detail": "llm_client_error",
+    "data_origin": "runtime"
+  }
+]

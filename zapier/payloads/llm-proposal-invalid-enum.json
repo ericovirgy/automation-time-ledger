@@ -1,0 +1,8 @@
+{
+  "category": "billing",
+  "urgency": "normal",
+  "summary": "Synthetic proposal using an invalid category enum.",
+  "suggested_team": "billing",
+  "missing_fields": [],
+  "confidence": 0.8
+}

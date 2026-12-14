@@ -1,0 +1,50 @@
+[
+  {
+    "request_id": " invalid id ",
+    "received_at": "2026-12-10T09:15:00Z",
+    "source": "manual_test",
+    "subject": "Invalid identifier",
+    "message": "Synthetic invalid request for validation tests.",
+    "baseline_manual_minutes": null
+  },
+  {
+    "request_id": "synthetic-invalid-002",
+    "received_at": "2026-12-10T09:15:00",
+    "source": "manual_test",
+    "subject": "Naive timestamp",
+    "message": "Synthetic invalid request without a timezone offset.",
+    "baseline_manual_minutes": null
+  },
+  {
+    "request_id": "synthetic-invalid-003",
+    "received_at": "2026-12-10T09:15:00Z",
+    "source": "chat",
+    "subject": "Invalid source",
+    "message": "Synthetic invalid request with an unsupported source.",
+    "baseline_manual_minutes": null
+  },
+  {
+    "request_id": "synthetic-invalid-004",
+    "received_at": "2026-12-10T09:15:00Z",
+    "source": "manual_test",
+    "subject": "   ",
+    "message": "Synthetic invalid request with a blank subject.",
+    "baseline_manual_minutes": null
+  },
+  {
+    "request_id": "synthetic-invalid-005",
+    "received_at": "2026-12-10T09:15:00Z",
+    "source": "manual_test",
+    "subject": "Invalid baseline",
+    "message": "Synthetic invalid request with a baseline above the limit.",
+    "baseline_manual_minutes": 241
+  },
+  {
+    "request_id": "synthetic-invalid-006",
+    "received_at": "2026-02-30T09:15:00Z",
+    "source": "manual_test",
+    "subject": "Impossible date",
+    "message": "Synthetic invalid request with an impossible calendar date.",
+    "baseline_manual_minutes": null
+  }
+]

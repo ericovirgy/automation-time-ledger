@@ -1,0 +1,8 @@
+{
+  "request_id": "synthetic-valid-001",
+  "received_at": "2026-12-10T09:15:00+00:00",
+  "source": "manual_test",
+  "subject": "Cannot access the portal",
+  "message": "My login is locked and the portal shows an error after I enter my password.",
+  "baseline_manual_minutes": 12.5
+}

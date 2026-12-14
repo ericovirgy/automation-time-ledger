@@ -1,0 +1,8 @@
+{
+  "category": "software_request",
+  "urgency": "normal",
+  "summary": "Synthetic user asks for software to be installed on a laptop.",
+  "suggested_team": "it_service_desk",
+  "missing_fields": [],
+  "confidence": 0.42
+}

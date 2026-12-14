@@ -4,13 +4,20 @@
   "title": "Incoming Operations Request",
   "type": "object",
   "additionalProperties": false,
-  "required": ["request_id", "submitted_at_utc", "channel", "subject", "message"],
+  "required": ["request_id", "received_at", "source", "subject", "message"],
   "properties": {
-    "request_id": { "type": "string", "minLength": 1, "maxLength": 100 },
-    "submitted_at_utc": { "type": "string", "format": "date-time" },
-    "channel": { "type": "string", "enum": ["form", "email", "manual_test"] },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$"
+    },
+    "received_at": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["form", "email", "manual_test"] },
     "subject": { "type": "string", "minLength": 1, "maxLength": 300 },
     "message": { "type": "string", "minLength": 1, "maxLength": 5000 },
-    "baseline_manual_minutes": { "type": ["number", "null"], "minimum": 0, "maximum": 240 }
+    "baseline_manual_minutes": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 240
+    }
   }
 }

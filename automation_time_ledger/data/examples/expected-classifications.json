@@ -1,0 +1,14 @@
+{
+  "dataset": "synthetic-v1",
+  "note": "Evaluation expectations only. These labels are not part of the untrusted request body and must not be sent to the LLM during blind evaluation.",
+  "expected": [
+    {"request_id": "demo-001", "category": "information_request", "urgency": "normal"},
+    {"request_id": "demo-002", "category": "access_request", "urgency": "high"},
+    {"request_id": "demo-003", "category": "other", "urgency": "high"},
+    {"request_id": "demo-004", "category": "information_request", "urgency": "normal"},
+    {"request_id": "demo-005", "category": "incident_report", "urgency": "high"},
+    {"request_id": "demo-006", "category": "other", "urgency": "high"},
+    {"request_id": "demo-007", "category": "information_request", "urgency": "low"},
+    {"request_id": "demo-008", "category": "other", "urgency": "normal"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "category": "access_request",
+  "urgency": "high",
+  "summary": "Synthetic user cannot access the portal because the login is locked and the portal returns an error.",
+  "suggested_team": "identity_and_access",
+  "missing_fields": [],
+  "confidence": 0.92
+}
