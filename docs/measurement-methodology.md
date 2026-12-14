@@ -25,7 +25,8 @@ The project measures whether automation reduces human effort on a repeated triag
 4. **Exclusions are explicit.** Records without sufficient timing data are excluded from confirmed totals, and the report states both eligible and excluded counts.
 5. **Baselines require timed trials.** Baselines must come from stopwatch measurements of the same task, not estimates or model output.
 6. **Synthetic data is labelled.** Illustrative rows use `data_origin = synthetic_demo` and are reported as `SYNTHETIC DEMO DATA — NOT MEASURED`.
-7. **No invented ROI.** Do not publish saving percentages, ROI or extrapolated annual savings without dated evidence and a stated volume/cost model.
+7. **No invented ROI.** Do not publish saving percentages, ROI or extrapolated annual savings without dated evidence and a stated volume/cost model. The 21.00-minute figure in `examples/demo-weekly-report.md` and the 28-minute figure in the n8n qualification harness fixture are synthetic/mocked demonstration values, not human trials or benchmarks.
+8. **Live measurement status (2026-12-14):** `NOT MEASURED`. No stopwatch manual baseline or actual human-touch trial was run; follow the baseline and automated trial protocols below before making any savings claim.
 
 ## Baseline protocol
 

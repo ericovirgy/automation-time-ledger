@@ -53,3 +53,10 @@ Synthetic workbook rows are marked `data_origin = synthetic_demo`. Runtime metri
 - Run `gitleaks detect --source . --no-git --redact` locally and enable secret scanning in GitHub where available.
 - CI runs Python tests, Ruff, mypy, fixture/schema validation and Node tests for Zapier code, without network access in unit tests.
 - Automated scans reduce risk but do not replace manual diff review before publishing.
+
+## Live qualification evidence
+
+- `scripts/qualify_n8n_runtime.py` allowlists environment variables passed to n8n, uses a temporary SQLite folder under `/tmp`, and records only sanitized execution metadata/outcomes; no request bodies, headers, tokens or private paths are written to the committed evidence JSON.
+- `scripts/qualify_llm_mock.py` uses a localhost mock HTTP server and read-only Ollama model-name discovery; it does not load local models, send real prompts or include request bodies/API keys in evidence.
+- `scripts/qualify_workbook.py` reads the synthetic workbook/fixtures and writes only structural/reconciliation results; no external spreadsheet is accessed.
+- Live qualification evidence files are under `docs/evidence/` and must remain free of credentials, private spreadsheet IDs, real email addresses, internal hostnames and customer data.
