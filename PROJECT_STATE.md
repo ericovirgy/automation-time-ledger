@@ -14,7 +14,7 @@
 - Published main commit: `d0c928d16f94fefabed4802ac959660ce7aa2f9a` (`ci: skip gitleaks initial-root push edge`), matching `origin/main`.
 - Public repository: https://github.com/ericovirgy/automation-time-ledger (public, default branch `main`).
 - Remote CI for `d0c928d`: run 49277648818 completed success (`python-and-workbook`, `zapier-node`, `secret-scan`).
-- Current work branch: `feat/live-qualification-hardening`, based on `d0c928d`; changes uncommitted at the time of this checkpoint.
+- Current work branch: `feat/live-qualification-hardening`, based on `d0c928d`; qualification batch committed locally as `2deaeac` plus this state-doc follow-up; push/PR pending authenticated GitHub access in this shell.
 
 ## State
 - Python core, schemas, fixtures, workbook builder, docs, CI, n8n workflows and Zapier assets are implemented and previously verified.

@@ -18,8 +18,8 @@
 
 ## Pending
 - [x] Final full verification run after qualification/doc edits (pytest 270, Node 49, Ruff, mypy, gitleaks, scripts, JSON/schema/YAML checks).
-- [ ] Commit qualification batch on `feat/live-qualification-hardening`.
-- [ ] Push branch and open PR (or fast-forward main if appropriate) using authenticated GitHub access; verify remote CI on the new commit.
+- [x] Commit qualification batch on `feat/live-qualification-hardening` (`2deaeac`).
+- [ ] Push branch and open PR (or fast-forward main if appropriate) using authenticated GitHub access; verify remote CI on the new commit. Current shell `git push` failed: no GitHub authentication available.
 
 ## Blocked — requires manual UI/OAuth or external access
 - [ ] Google Sheets live: `BLOCKED — OAuth/test spreadsheet unavailable`. Requires dedicated test spreadsheet + managed Google credential + live acceptance run.
